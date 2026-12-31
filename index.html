@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMBER & WICK | 頂級手工香氛蠟燭 Luxury Candles</title>
+  <!-- 引入奢華襯線體與細黑體 -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* =====================================================================
+       【架構 1：全域變數與基礎設定（展示 CSS 套用順序）】
+       CSS 優先權：標籤選擇器 (1) < Class 選擇器 (10) < 偽類 (20) < 行內 style (1000)
+       ===================================================================== */
+    :root {
+      --bg-cream: #FAF6F0;     /* 溫暖奶油燕麥白 */
+      --bg-tan: #F2E8DC;       /* 焦糖燕麥底色 */
+      --brand-brown: #5C2D1B;  /* 琥珀焦糖紅棕（主色） */
+      --hover-brown: #3D1C10;  /* 懸停深棕 */
+      --charcoal: #1C1917;     /* 深炭黑（標題與字體） */
+      --muted: #6B5E53;        /* 柔和灰褐字 */
+      --border-subtle: #E6DCD0;/* 淺色邊框線 */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* 1. 標籤選擇器 (權重 1) */
+    a { color: var(--charcoal); text-decoration: none; }
+    button, .btn {
+      display: inline-block;
+      background-color: var(--brand-brown);
+      color: #FFFFFF;
+      padding: 12px 24px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.35s ease; /* CSS 特效：平滑過渡 */
+    }
+
+    /* 2. Class 選擇器 (權重 10) */
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--brand-brown);
+      color: var(--brand-brown);
+    }
+
+    /* 3. 偽類選擇器 (權重 20) -> 懸停特效 */
+    .btn:hover {
+      background-color: var(--hover-brown);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(92, 45, 27, 0.2);
+    }
+    .btn-outline:hover {
+      background-color: var(--brand-brown);
+      color: #FFFFFF;
+    }
+
+    /* 通用排版：flex / grid */
+    .flex { display: flex; align-items: center; gap: 40px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    section { padding: 60px 6%; }
+    .serif { font-family: 'Cormorant Garamond', serif; font-weight: 500; }
+    .section-title { font-size: 28px; letter-spacing: 2px; text-align: center; margin-bottom: 6px; }
+    .section-sub { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 30px; letter-spacing: 1px; }
+
+    /* =====================================================================
+       【架構 2：頂部公告列 + 導覽列（含純 CSS 三層下拉選單）】
+       ===================================================================== */
+    .announcement {
+      background-color: var(--charcoal);
+      color: #FFFFFF;
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 8px 6%;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    header {
+      padding: 18px 6%;
+      background: var(--bg-cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo { text-align: center; line-height: 1.1; }
+    .logo h1 { font-family: 'Cormorant Garamond', serif; font-size: 26px; letter-spacing: 5px; font-weight: 500; color: var(--charcoal); }
+    .logo span { font-size: 9px; letter-spacing: 3px; color: var(--brand-brown); }
+
+    .nav-menu, .sub-menu, .sub-menu-level3 { list-style: none; }
+    .nav-menu { display: flex; gap: 22px; }
+    .nav-menu > li { position: relative; }
+    .nav-menu a { font-size: 12px; letter-spacing: 1px; padding: 8px 0; display: block; }
+    .nav-menu a:hover { color: var(--brand-brown); }
+
+    /* 第二層下拉選單：預設 display: none */
+    .sub-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #FFFFFF;
+      min-width: 195px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      padding: 8px 0;
+    }
+    .sub-menu li { position: relative; }
+    .sub-menu a { padding: 8px 16px; font-size: 11.5px; }
+
+    /* 第三層選單：向右展開 */
+    .sub-menu-level3 {
+      display: none;
+      position: absolute;
+      top: -8px;
+      left: 100%;
+      background: #FFFFFF;
+      min-width: 180px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      padding: 8px 0;
+    }
+
+    /* 懸停觸發：切換 display: block */
+    .has-dropdown:hover > .sub-menu,
+    .has-sub-dropdown:hover > .sub-menu-level3 {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       【架構 3：首屏主視覺（Hero Section）】
+       ===================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-cream) 50%, var(--bg-tan) 100%);
+      padding: 55px 6% 45px;
+    }
+    .hero-text { flex: 1; max-width: 500px; }
+    .hero-tag { font-size: 11px; letter-spacing: 2.5px; color: var(--brand-brown); display: block; margin-bottom: 12px; }
+    .hero-text h2 { font-size: 46px; line-height: 1.15; margin-bottom: 8px; color: var(--charcoal); }
+    .hero-text .zh-title { font-size: 22px; color: var(--brand-brown); margin-bottom: 14px; font-weight: 400; letter-spacing: 2px; }
+    .hero-text p { font-size: 13.5px; color: var(--muted); margin-bottom: 24px; }
+    .hero-img { flex: 1; text-align: right; }
+    .hero-img img {
+      width: 100%; max-width: 480px; border-radius: 4px;
+      box-shadow: 0 15px 35px rgba(92, 45, 27, 0.14);
+      transition: transform 0.5s ease;
+    }
+    .hero-img img:hover { transform: scale(1.02); }
+
+    /* =====================================================================
+       【架構 4：探索系列（4欄分類卡片）】
+       ===================================================================== */
+    .category-section { background: var(--bg-cream); border-top: 1px solid var(--border-subtle); }
+    .cat-card {
+      position: relative; height: 185px; overflow: hidden; border-radius: 4px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+    }
+    .cat-card img {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover;
+      z-index: 1; transition: transform 0.6s ease; filter: brightness(72%);
+    }
+    .cat-card:hover img { transform: scale(1.08); }
+    .cat-info { position: relative; z-index: 2; color: #FFFFFF; }
+    .cat-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 500; }
+    .cat-info span { font-size: 10.5px; letter-spacing: 1px; opacity: 0.9; }
+
+    /* =====================================================================
+       【架構 5：推薦商品網格（Featured Candles）】
+       ===================================================================== */
+    .products-section { background: #FFFFFF; border-top: 1px solid var(--border-subtle); }
+    .product-card {
+      background: var(--bg-cream); border-radius: 4px; overflow: hidden;
+      border: 1px solid var(--border-subtle); text-align: center; transition: all 0.35s ease;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.06); }
+    .prod-img-wrap { overflow: hidden; height: 210px; background: #FFF; }
+    .product-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .product-card:hover img { transform: scale(1.06); }
+    .prod-details { padding: 16px 12px; }
+    .prod-details h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--charcoal); }
+    .prod-zh { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .prod-price { font-size: 13px; font-weight: 500; color: var(--brand-brown); margin-bottom: 12px; }
+    
+    .cart-action { display: flex; gap: 8px; justify-content: center; align-items: center; }
+    .qty-box { display: flex; align-items: center; border: 1px solid var(--border-subtle); background: #FFF; font-size: 12px; }
+    .qty-btn { width: 24px; height: 32px; border: none; background: transparent; cursor: pointer; }
+    .qty-num { width: 24px; text-align: center; }
+
+    /* =====================================================================
+       【架構 6：表格與多層縮排清單（規格表與保養指南）】
+       ===================================================================== */
+    .info-split { background: var(--bg-tan); border-top: 1px solid var(--border-subtle); }
+    .info-box { background: #FFFFFF; padding: 32px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+    .info-box h3 { font-size: 18px; letter-spacing: 1px; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th { background: var(--brand-brown); color: #FFFFFF; padding: 10px 12px; font-weight: 400; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); }
+    tr:nth-child(even) { background-color: var(--bg-cream); }
+    tr:hover td { background-color: var(--bg-tan); transition: 0.2s; }
+
+    .guide-list { padding-left: 20px; font-size: 13px; }
+    .guide-list > li { margin-bottom: 12px; font-weight: 500; }
+    .guide-list ul { list-style-type: circle; padding-left: 22px; margin-top: 5px; font-weight: 300; color: var(--muted); }
+    .guide-list ul ul { list-style-type: square; padding-left: 20px; font-size: 12px; }
+
+    /* =====================================================================
+       【架構 7：影音故事與客製預約表單】
+       ===================================================================== */
+    .story-form-section { background: #FFFFFF; border-top: 1px solid var(--border-subtle); }
+    video { width: 100%; border-radius: 4px; box-shadow: 0 8px 22px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    .audio-box { background: var(--bg-cream); padding: 14px; border-radius: 4px; border: 1px solid var(--border-subtle); font-size: 12px; }
+    audio { width: 100%; margin-top: 8px; }
+
+    .form-card { background: var(--bg-tan); padding: 32px; border-radius: 4px; border: 1px solid var(--border-subtle); }
+    .field { width: 100%; padding: 10px 12px; margin: 6px 0 14px; border: 1px solid var(--border-subtle); background: #FFFFFF; font-family: inherit; font-size: 13px; }
+    .field:focus { outline: none; border-color: var(--brand-brown); }
+    .opts label { display: inline-block; margin: 4px 14px 14px 0; font-size: 12.5px; cursor: pointer; }
+
+    /* =====================================================================
+       【架構 8：4項特點列 + 訂閱列 + 頁尾】
+       ===================================================================== */
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); text-align: center;
+      background: var(--bg-cream); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 22px 6%;
+    }
+    .trust-item { border-right: 1px solid var(--border-subtle); padding: 0 10px; font-size: 11px; color: var(--muted); }
+    .trust-item:last-child { border-right: none; }
+    .trust-item strong { display: block; color: var(--charcoal); font-size: 12px; margin-bottom: 2px; }
+
+    .newsletter {
+      background: var(--bg-tan); border-top: 1px solid var(--border-subtle); padding: 36px 6%;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .newsletter-form { display: flex; gap: 10px; width: 450px; }
+    .news-input { flex: 1; padding: 11px 14px; border: 1px solid var(--border-subtle); font-size: 13px; }
+
+    footer { background: var(--charcoal); color: var(--bg-cream); padding: 32px 6%; display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 1px; }
+
+    @media (max-width: 850px) {
+      .flex, .grid-2, .grid-4, .trust-strip, .newsletter, footer { flex-direction: column; grid-template-columns: 1fr; }
+      .trust-item { border-right: none; margin-bottom: 12px; }
+      .newsletter-form { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 頂部公告列 -->
+  <div class="announcement">
+    <div>LUXURY HOME FRAGRANCE • 手工頂級居家香氛</div>
+    <div>📦 滿 $60 享免運 Free Shipping on Orders Over $60</div>
+  </div>
+
+  <!-- 2. 頁首導覽列：包含純 CSS 三層級下拉選單 -->
+  <header>
+    <div class="logo">
+      <h1>EMBER & WICK</h1>
+      <span>LUXURY CANDLES 頂級香氛</span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#home">首頁 Shop</a></li>
+      <li class="has-dropdown">
+        <a href="#collections">系列 Collections ▾</a>
+        <ul class="sub-menu">
+          <li><a href="#collections">經典香氛 Signature</a></li>
+          <li class="has-sub-dropdown">
+            <a href="#collections">香調分類 Scent Families ▸</a>
+            <ul class="sub-menu-level3">
+              <li><a href="#collections">木質調 Woody</a></li>
+              <li><a href="#collections">花香調 Floral</a></li>
+              <li><a href="#collections">柑橘調 Citrus</a></li>
+              <li><a href="#collections">辛香調 Spice</a></li>
+            </ul>
+          </li>
+          <li><a href="#guide">季節限定 Seasonal</a></li>
+        </ul>
+      </li>
+      <li><a href="#guide">保養指南 Guide</a></li>
+      <li><a href="#booking">預約體驗 Booking</a></li>
+    </ul>
+    <!-- 行內樣式覆蓋 Class，展示 CSS 套用順序 -->
+    <a href="#booking" class="btn" style="background-color: #5C2D1B;">立即預約 Book Now</a>
+  </header>
+
+  <!-- 3. 首屏主視覺區 (Hero Section) -->
+  <section id="home" class="hero flex">
+    <div class="hero-text">
+      <span class="hero-tag">LUXURY SCENTED CANDLES • 頂級手工香氛蠟燭</span>
+      <h2 class="serif">Elevated Scents<br>for Modern Living</h2>
+      <div class="zh-title">為現代生活注入質感香氣</div>
+      <p>
+        Hand-poured candles that bring warmth, calm, and character to your space.<br>
+        嚴選天然椰子大豆蠟與植萃精油手工澆注，為居家空間帶來溫暖、平靜與獨特品味。
+      </p>
+      <a href="#collections" class="btn">探索系列 Shop Collection</a>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80" alt="Amber Jar Scented Candle">
+    </div>
+  </section>
+
+  <!-- 4. 探索系列分類 (4欄分類卡片) -->
+  <section id="collections" class="category-section">
+    <h3 class="serif section-title">Explore Our Collections</h3>
+    <div class="section-sub">探索四大經典香調</div>
+    <div class="grid-4">
+      <div class="cat-card">
+        <img src="woody.jpg" alt="Floral">
+        <div class="cat-info">
+          <h3>Woody 木質調</h3>
+          <span>Rich & Earthy 沉穩大地 →</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?auto=format&fit=crop&w=400&q=80" alt="Floral">
+        <div class="cat-info">
+          <h3>Floral 花香調</h3>
+          <span>Soft & Elegant 柔美優雅 →</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1557800636-894a64c1696f?auto=format&fit=crop&w=400&q=80" alt="Citrus">
+        <div class="cat-info">
+          <h3>Citrus 柑橘調</h3>
+          <span>Bright & Uplifting 清新明亮 →</span>
+        </div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=400&q=80" alt="Spice">
+        <div class="cat-info">
+          <h3>Spice 辛香調</h3>
+          <span>Warm & Inviting 溫暖迷人 →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 推薦商品網格 (Featured Candles) -->
+  <section class="products-section">
+    <h3 class="serif section-title">Featured Candles</h3>
+    <div class="section-sub">本季熱銷精選蠟燭</div>
+    <div class="grid-4">
+      <!-- 商品 1 -->
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="Santal.jpeg" alt="Santal Ember">
+        </div>
+        <div class="prod-details">
+          <h4>Santal Ember</h4>
+          <div class="prod-zh">餘燼檀香</div>
+          <div class="prod-price">$42.00 / NT$ 1,350</div>
+          <div class="cart-action">
+            <div class="qty-box">
+              <button class="qty-btn">-</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="btn" style="padding: 8px 10px; font-size: 10.5px;">加入 Add</button>
+          </div>
+        </div>
+      </div>
+      <!-- 商品 2 -->
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="FC.jpeg" alt="Fig & Cedar">
+        </div>
+        <div class="prod-details">
+          <h4>Fig & Cedar</h4>
+          <div class="prod-zh">無花果與雪松</div>
+          <div class="prod-price">$42.00 / NT$ 1,350</div>
+          <div class="cart-action">
+            <div class="qty-box">
+              <button class="qty-btn">-</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="btn" style="padding: 8px 10px; font-size: 10.5px;">加入 Add</button>
+          </div>
+        </div>
+      </div>
+      <!-- 商品 3 -->
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="Noir.jpeg" alt="Vanilla Noir">
+        </div>
+        <div class="prod-details">
+          <h4>Vanilla Noir</h4>
+          <div class="prod-zh">暮夜黑香草</div>
+          <div class="prod-price">$42.00 / NT$ 1,350</div>
+          <div class="cart-action">
+            <div class="qty-box">
+              <button class="qty-btn">-</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="btn" style="padding: 8px 10px; font-size: 10.5px;">加入 Add</button>
+          </div>
+        </div>
+      </div>
+      <!-- 商品 4 -->
+      <div class="product-card">
+        <div class="prod-img-wrap">
+          <img src="Amber.jpeg" alt="Cashmere Amber">
+        </div>
+        <div class="prod-details">
+          <h4>Cashmere Amber</h4>
+          <div class="prod-zh">喀什米爾琥珀</div>
+          <div class="prod-price">$42.00 / NT$ 1,350</div>
+          <div class="cart-action">
+            <div class="qty-box">
+              <button class="qty-btn">-</button>
+              <span class="qty-num">1</span>
+              <button class="qty-btn">+</button>
+            </div>
+            <button class="btn" style="padding: 8px 10px; font-size: 10.5px;">加入 Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 資訊指南區：表格 + 三層縮排清單 -->
+  <section id="guide" class="info-split grid-2">
+    <div class="info-box">
+      <h3>🕯️ Burn Guide 規格與燃燒建議表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Size 規格容量</th>
+            <th>Burn Time 燃燒時數</th>
+            <th>Room Size 適用空間</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>3.5 oz</strong> Travel 隨身罐</td>
+            <td>20 - 25 hrs / 小時</td>
+            <td>Study / Bath 書房、浴室</td>
+          </tr>
+          <tr>
+            <td><strong>8.5 oz</strong> Classic 經典杯</td>
+            <td>50 - 60 hrs / 小時</td>
+            <td>Bedroom 臥室、中型客廳</td>
+          </tr>
+          <tr>
+            <td><strong>14 oz</strong> 3-Wick 三芯杯</td>
+            <td>85 - 100 hrs / 小時</td>
+            <td>Living Room 開放式大廳</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-box">
+      <h3>📋 Candle Care 香氛蠟燭保養指南</h3>
+      <ol class="guide-list">
+        <li>Burning Rules 首次與日常燃燒原則
+          <ul>
+            <li>Trim wick to 0.5cm before each use. 每次點燃前修剪燭芯至 0.5 公分。</li>
+            <li>First burn: 2-3 hours for an even pool. 初次燃燒 2-3 小時確保表面完全融化。</li>
+            <li>Do not exceed 4 hours per burn. 單次燃燒勿超過 4 小時：
+              <ul>
+                <li>Prevent overheating 避免玻璃杯過熱</li>
+                <li>Avoid mushrooming wick 防止燭芯產生黑灰</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li>Extinguish & Storage 熄滅與保存
+          <ul>
+            <li>Use a snuffer to avoid smoke. 使用滅燭罩避免黑煙。</li>
+            <li>Keep away from direct sunlight. 置於陰涼乾燥處避免陽光直射。</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. 影音多媒體與客製預約表單 -->
+  <section id="booking" class="story-form-section grid-2">
+    <div>
+      <span class="hero-tag">THE COLLECTION • 品牌故事</span>
+      <h3 class="serif" style="font-size: 32px; margin-bottom: 14px;">Scents That Tell a Story<br><span style="font-size: 18px; color: var(--brand-brown);">用香氣訴說日常故事</span></h3>
+      <video controls poster="face.jpeg">
+        <source src="vedio.mp4" type="video/mp4">
+      </video>
+      <div class="audio-box">
+        <strong>🎵 Ambient Audio 營火與壁爐白噪音（搭配香氛體驗）：</strong>
+        <audio controls><source src="music.mp3" type="audio/mpeg"></audio>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <span class="hero-tag">BESPOKE EXPERIENCE • 客製體驗</span>
+      <h3 class="serif" style="font-size: 28px; margin-bottom: 16px;">Private Booking 私人預約單</h3>
+      <form onsubmit="alert('預約需求已送出！Reservation Sent!'); return false;">
+        <label style="font-size: 11px; letter-spacing: 1px;">Name 預約人姓名</label>
+        <input type="text" class="field" placeholder="Enter your name 請輸入姓名" required>
+
+        <label style="font-size: 11px; letter-spacing: 1px;">Scent Family 核心香調選擇</label>
+        <select class="field">
+          <option>Woody — 檀香、雪松與琥珀 (Santal & Cedar)</option>
+          <option>Floral — 大馬士革玫瑰與無花果 (Rose & Fig)</option>
+          <option>Citrus — 佛手柑、香橙與迷迭香 (Bergamot & Citrus)</option>
+          <option>Spice — 香草、肉桂與豆蔻 (Vanilla & Spice)</option>
+        </select>
+
+        <div class="opts">
+          <label><input type="radio" name="size" checked> 8.5 oz Classic 經典杯</label>
+          <label><input type="radio" name="size"> 14 oz 3-Wick 三芯杯</label>
+          <label><input type="checkbox"> Custom Label 客製標籤</label>
+          <label><input type="checkbox"> Linen Bag 亞麻防塵袋</label>
+        </div>
+
+        <label style="font-size: 11px; letter-spacing: 1px;">Preferred Date 預計體驗日期</label>
+        <input type="date" class="field" required>
+
+        <button type="submit" class="btn" style="width: 100%;">SEND RESERVATION 送出預約</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 8. 4項價值承諾列 -->
+  <div class="trust-strip">
+    <div class="trust-item"><strong>PREMIUM INGREDIENTS</strong>嚴選天然植萃原料</div>
+    <div class="trust-item"><strong>CLEAN, EVEN BURN</strong>純淨均勻燃燒</div>
+    <div class="trust-item"><strong>BEAUTIFULLY GIFTABLE</strong>精緻送禮包裝</div>
+    <div class="trust-item"><strong>FAST SHIPPING</strong>安全快速配送</div>
+  </div>
+
+  <!-- 9. 訂閱列 (Join The Circle) -->
+  <div class="newsletter">
+    <div>
+      <h4 class="serif" style="font-size: 24px; margin-bottom: 4px;">Join the Ember & Wick Circle</h4>
+      <p style="font-size: 12px; color: var(--muted);">搶先獲得新品與專屬優惠 Discover new collections & exclusive offers.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="alert('感謝訂閱！Thank you for subscribing!'); return false;">
+      <input type="email" class="news-input" placeholder="Enter your email 請輸入電子信箱" required>
+      <button type="submit" class="btn">SUBSCRIBE 訂閱</button>
+    </form>
+  </div>
+
+  <!-- 10. 頁尾 -->
+  <footer>
+    <div>© 2026 EMBER & WICK. All rights reserved. 版權所有</div>
+    <div>LUXURY HOME FRAGRANCE • 頂級居家香氛</div>
+  </footer>
+
+</body>
+</html>
