@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMBER & WICK | 網頁特殊技術與應用位置對照總覽</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-tan: #F2E8DC;
+      --brand-brown: #5C2D1B;
+      --hover-brown: #3D1C10;
+      --charcoal: #1C1917;
+      --muted: #6B5E53;
+      --border-subtle: #E6DCD0;
+      --code-bg: #262220;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* 頂部導覽列 */
+    header {
+      background: var(--charcoal);
+      color: #FFFFFF;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+    .brand span {
+      font-size: 11px;
+      color: #D6C3B3;
+      letter-spacing: 1.5px;
+    }
+    .top-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .top-links a {
+      color: var(--bg-cream);
+      text-decoration: none;
+      font-size: 12px;
+      padding: 6px 14px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 3px;
+      transition: all 0.25s ease;
+    }
+    .top-links a:hover {
+      background: var(--brand-brown);
+      border-color: var(--brand-brown);
+    }
+
+    /* 主標題區 */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-cream) 45%, var(--bg-tan) 100%);
+      padding: 48px 6%;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--brand-brown);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* 容器與總覽對照表 */
+    .container {
+      padding: 44px 6%;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-heading {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--brand-brown);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .section-heading span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+      margin-bottom: 50px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: var(--brand-brown);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td {
+      background-color: #FCF9F5;
+    }
+    tr:hover td {
+      background-color: var(--bg-tan);
+    }
+
+    /* 連結按鈕樣式 */
+    .jump-link {
+      display: inline-block;
+      background: var(--brand-brown);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin: 2px 4px 2px 0;
+      transition: background 0.2s;
+    }
+    .jump-link:hover {
+      background: var(--hover-brown);
+    }
+    .jump-link.ext {
+      background: transparent;
+      color: var(--brand-brown);
+      border: 1px solid var(--brand-brown);
+    }
+    .jump-link.ext:hover {
+      background: var(--brand-brown);
+      color: #FFFFFF;
+    }
+
+    /* 技術解析卡片網格 */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .tech-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+      scroll-margin-top: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tech-card:target {
+      border-color: var(--brand-brown);
+      box-shadow: 0 0 0 3px rgba(92, 45, 27, 0.18);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .badge {
+      background: var(--bg-tan);
+      color: var(--brand-brown);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .tech-card h3 {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+    .tech-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .target-box {
+      background: var(--bg-cream);
+      border-left: 3px solid var(--brand-brown);
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin-bottom: 12px;
+    }
+    .target-box strong {
+      color: var(--brand-brown);
+    }
+    pre {
+      background: var(--code-bg);
+      color: #F3EDE6;
+      padding: 12px 14px;
+      border-radius: 4px;
+      font-size: 11.5px;
+      overflow-x: auto;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 12px;
+    }
+
+    footer {
+      background: var(--charcoal);
+      color: var(--bg-cream);
+      text-align: center;
+      padding: 26px 6%;
+      font-size: 12px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 860px) {
+      .tech-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 12px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>EMBER &amp; WICK</h1>
+      <span>網頁架構、特殊技術與目標應用位置對照索引</span>
+    </div>
+    <nav class="top-links">
+      <a href="#matrix">快速對照總表</a>
+      <a href="#details">技術細節解析</a>
+      <a href="index.html" target="_blank">開啟目標主網頁 (index.html) ↗</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">TECHNICAL ARCHITECTURE &amp; MAPPING</span>
+    <h2>特殊網頁技術與目標網頁應用位置連結</h2>
+    <p>
+      本頁面完整盤點 <strong>EMBER &amp; WICK 頂級手工香氛蠟燭網站</strong> 中使用的 10 項核心 HTML/CSS 技術，並透過錨點連結（<code>#id</code>）直接對應至本頁技術卡片與目標網頁（<code>index.html</code>）的實際應用區塊。點擊表格中的連結即可快速定位檢視。
+    </p>
+  </section>
+
+  <main class="container">
+    <!-- 一、快速對照總表 -->
+    <div id="matrix" class="section-heading">
+      <div>一、特殊技術與目標應用位置對照表</div>
+      <span>點擊「技術卡片」檢視原始碼 ｜ 點擊「目標位置」跳轉至主網頁對應區塊</span>
+    </div>
+
+    <div class="matrix-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 6%;">#</th>
+            <th style="width: 24%;">特殊網頁技術</th>
+            <th style="width: 28%;">核心實作語法 / 屬性</th>
+            <th style="width: 22%;">目標網頁應用位置</th>
+            <th style="width: 20%;">快速跳轉連結</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01</td>
+            <td><strong>CSS 全域變數與權重層疊</strong></td>
+            <td><code>:root { --brand-brown }</code>、標籤 &lt; Class &lt; 偽類 &lt; <code>style=""</code></td>
+            <td>全站色彩系統、頁首「立即預約」按鈕</td>
+            <td>
+              <a href="#tech-1" class="jump-link">技術解析</a>
+              <a href="index.html#booking" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>02</td>
+            <td><strong>黏性頂部導覽列 (Sticky Header)</strong></td>
+            <td><code>position: sticky; top: 0; z-index: 1000;</code></td>
+            <td>頁首導覽列 <code>&lt;header&gt;</code></td>
+            <td>
+              <a href="#tech-2" class="jump-link">技術解析</a>
+              <a href="index.html#home" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>03</td>
+            <td><strong>純 CSS 三層級下拉選單</strong></td>
+            <td>巢狀 <code>&lt;ul&gt;</code> + <code>:hover &gt; .sub-menu</code> + <code>@keyframes fadeIn</code></td>
+            <td>導覽列「系列 Collections ▾」選單</td>
+            <td>
+              <a href="#tech-3" class="jump-link">技術解析</a>
+              <a href="index.html#collections" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>04</td>
+            <td><strong>線性漸層背景與圖片微縮放</strong></td>
+            <td><code>linear-gradient(135deg, ...)</code> + <code>transform: scale(1.02)</code></td>
+            <td>首屏主視覺區 <code>&lt;section id="home"&gt;</code></td>
+            <td>
+              <a href="#tech-4" class="jump-link">技術解析</a>
+              <a href="index.html#home" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>05</td>
+            <td><strong>圖文疊加與濾鏡景深卡片</strong></td>
+            <td><code>position: absolute; z-index: 1/2;</code> + <code>filter: brightness(72%)</code></td>
+            <td>四大香調探索區 <code>&lt;section id="collections"&gt;</code></td>
+            <td>
+              <a href="#tech-5" class="jump-link">技術解析</a>
+              <a href="index.html#collections" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>06</td>
+            <td><strong>CSS Grid 多欄響應式網格與懸浮上浮</strong></td>
+            <td><code>grid-template-columns: repeat(4, 1fr)</code> + <code>translateY(-6px)</code></td>
+            <td>熱銷精選蠟燭商品網格 (Featured Candles)</td>
+            <td>
+              <a href="#tech-6" class="jump-link">技術解析</a>
+              <a href="index.html#collections" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>07</td>
+            <td><strong>斑馬紋互動規格表 (Zebra Table)</strong></td>
+            <td><code>border-collapse: collapse</code> + <code>tr:nth-child(even)</code> + <code>tr:hover</code></td>
+            <td>燃燒規格建議表 <code>&lt;section id="guide"&gt;</code></td>
+            <td>
+              <a href="#tech-7" class="jump-link">技術解析</a>
+              <a href="index.html#guide" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>08</td>
+            <td><strong>三層巢狀清單與自訂項目符號</strong></td>
+            <td><code>&lt;ol&gt;</code> 內嵌多層 <code>&lt;ul&gt;</code> + <code>list-style-type: circle / square</code></td>
+            <td>香氛蠟燭保養指南 <code>&lt;section id="guide"&gt;</code></td>
+            <td>
+              <a href="#tech-8" class="jump-link">技術解析</a>
+              <a href="index.html#guide" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>09</td>
+            <td><strong>HTML5 原生雙軌多媒體整合</strong></td>
+            <td><code>&lt;video controls poster="face.jpeg"&gt;</code> 與 <code>&lt;audio controls&gt;</code></td>
+            <td>品牌故事與壁爐白噪音區 <code>&lt;section id="booking"&gt;</code></td>
+            <td>
+              <a href="#tech-9" class="jump-link">技術解析</a>
+              <a href="index.html#booking" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td><strong>複合式表單驗證與 RWD 斷點自適應</strong></td>
+            <td><code>select / radio / checkbox / date</code> + <code>@media (max-width: 850px)</code></td>
+            <td>私人預約表單、訂閱列與手機版排版</td>
+            <td>
+              <a href="#tech-10" class="jump-link">技術解析</a>
+              <a href="index.html#booking" target="_blank" class="jump-link ext">主網頁位置 ↗</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 二、技術與應用位置詳細解析卡片 -->
+    <div id="details" class="section-heading">
+      <div>二、各技術原理與目標網頁應用位置詳解</div>
+      <span>包含關鍵原始碼片段與直接定位連結</span>
+    </div>
+
+    <div class="tech-grid">
+      <!-- 卡片 1 -->
+      <article id="tech-1" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 01 ｜ CSS 變數與選擇器權重</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>CSS 全域自訂變數與四層權重覆蓋演示</h3>
+          <p class="tech-desc">透過 <code>:root</code> 集中管理奶油燕麥白、琥珀焦糖棕等品牌色票，並刻意展示「標籤選擇器 (1) &lt; Class (10) &lt; 偽類 (20) &lt; 行內 style (1000)」的優先權套用順序。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>全站背景與按鈕色彩；頁首右側 <code>&lt;a href="#booking" class="btn" style="background-color: #5C2D1B;"&gt;</code> 立即預約按鈕。
+          </div>
+          <pre>:root { --bg-cream: #FAF6F0; --brand-brown: #5C2D1B; }
+.btn:hover { background-color: var(--hover-brown); transform: translateY(-2px); }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 1 全域變數設定</span>
+          <a href="index.html#booking" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 2 -->
+      <article id="tech-2" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 02 ｜ 黏性定位 Sticky</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>捲動吸頂導覽列 (Sticky Header)</h3>
+          <p class="tech-desc">利用 <code>position: sticky</code> 搭配 <code>top: 0</code> 與 <code>z-index: 1000</code>，讓使用者向下瀏覽長頁面時，品牌 Logo 與導覽列始終固定在視窗最上方且不被下方圖層遮擋。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>頂部公告列下方的 <code>&lt;header&gt;</code> 區塊（包含 EMBER &amp; WICK 標誌與導覽連結）。
+          </div>
+          <pre>header {
+  position: sticky; top: 0; z-index: 1000;
+  border-bottom: 1px solid var(--border-subtle);
+}</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 2 頁首導覽列</span>
+          <a href="index.html#home" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 3 -->
+      <article id="tech-3" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 03 ｜ 純 CSS 多層選單</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>免 JavaScript 三層級懸停下拉選單</h3>
+          <p class="tech-desc">結合相對定位父層與絕對定位子層（<code>top: 100%</code> 向下展開第二層、<code>left: 100%</code> 向右展開第三層），透過 <code>:hover &gt;</code> 子代選擇器切換 <code>display: block</code> 並搭配淡入關鍵影格動畫。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>導覽列「系列 Collections ▾」→「香調分類 Scent Families ▸」→「木質調 / 花香調 / 柑橘調 / 辛香調」。
+          </div>
+          <pre>.has-dropdown:hover > .sub-menu,
+.has-sub-dropdown:hover > .sub-menu-level3 {
+  display: block; animation: fadeIn 0.25s ease;
+}</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 2 三層下拉選單</span>
+          <a href="index.html#collections" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 4 -->
+      <article id="tech-4" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 04 ｜ 漸層與平滑過渡</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>135 度雙色線性漸層與主視覺微放大</h3>
+          <p class="tech-desc">以 <code>linear-gradient(135deg, ...)</code> 營造暖調光影層次，右側主圖配置柔焦暖棕色陰影與 <code>transition: transform 0.5s ease</code>，滑鼠移入時平滑放大 1.02 倍。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>首屏主視覺區 <code>&lt;section id="home" class="hero flex"&gt;</code> 左側文案背景與右側琥珀罐蠟燭主圖。
+          </div>
+          <pre>.hero { background: linear-gradient(135deg, var(--bg-cream) 50%, var(--bg-tan) 100%); }
+.hero-img img:hover { transform: scale(1.02); }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 3 首屏主視覺區</span>
+          <a href="index.html#home" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 5 -->
+      <article id="tech-5" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 05 ｜ 景深疊層與濾鏡</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>背景滿版裁切、暗化濾鏡與文字圖層疊加</h3>
+          <p class="tech-desc">使用 <code>object-fit: cover</code> 讓不同比例的香調圖片滿版填滿卡片，以 <code>filter: brightness(72%)</code> 壓暗底圖突顯白色襯線標題，並利用 <code>overflow: hidden</code> 鎖定懸停放大邊界。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>探索系列區 <code>&lt;section id="collections"&gt;</code> 的 4 張香調分類卡片（Woody、Floral、Citrus、Spice）。
+          </div>
+          <pre>.cat-card img { position: absolute; object-fit: cover; z-index: 1; filter: brightness(72%); }
+.cat-info { position: relative; z-index: 2; color: #FFFFFF; }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 4 探索系列分類</span>
+          <a href="index.html#collections" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 6 -->
+      <article id="tech-6" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 06 ｜ CSS Grid 網格系統</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>四欄等寬網格與雙重懸停微互動</h3>
+          <p class="tech-desc">採用 <code>display: grid; grid-template-columns: repeat(4, 1fr)</code> 整齊排列四款經典蠟燭；滑鼠移入商品卡時，卡片整體上浮 <code>-6px</code>，同時內部商品圖片同步放大 <code>1.06</code> 倍。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>推薦商品網格 <code>&lt;section class="products-section"&gt;</code>（Santal Ember、Fig &amp; Cedar、Vanilla Noir、Cashmere Amber）。
+          </div>
+          <pre>.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.product-card:hover { transform: translateY(-6px); }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 5 推薦商品網格</span>
+          <a href="index.html#collections" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 7 -->
+      <article id="tech-7" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 07 ｜ 結構化資料表格</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>合併邊框、斑馬紋交錯與列懸停高亮表格</h3>
+          <p class="tech-desc">透過 <code>border-collapse: collapse</code> 消除儲存格雙重線條，並利用結構偽類 <code>tr:nth-child(even)</code> 自動為偶數列加上奶油底色，滑鼠滑過時即時切換為燕麥色以提升閱讀對焦。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>資訊指南區左側 <code>&lt;section id="guide"&gt;</code> 的「Burn Guide 規格與燃燒建議表」（3.5 oz / 8.5 oz / 14 oz）。
+          </div>
+          <pre>table { width: 100%; border-collapse: collapse; }
+tr:nth-child(even) { background-color: var(--bg-cream); }
+tr:hover td { background-color: var(--bg-tan); }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 6 規格與燃燒建議表</span>
+          <a href="index.html#guide" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 8 -->
+      <article id="tech-8" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 08 ｜ 多層巢狀清單</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>有序與無序混合的三層縮排階層清單</h3>
+          <p class="tech-desc">外層使用 <code>&lt;ol&gt;</code> 呈現步驟順序，第二層與第三層逐級嵌套 <code>&lt;ul&gt;</code>，並分別指定 <code>circle</code>（空心圓）與 <code>square</code>（實心方塊）項目符號及字級遞減，建立清晰資訊層級。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>資訊指南區右側 <code>&lt;section id="guide"&gt;</code> 的「Candle Care 香氛蠟燭保養指南」。
+          </div>
+          <pre>.guide-list ul { list-style-type: circle; padding-left: 22px; }
+.guide-list ul ul { list-style-type: square; padding-left: 20px; font-size: 12px; }</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 6 香氛蠟燭保養指南</span>
+          <a href="index.html#guide" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 9 -->
+      <article id="tech-9" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 09 ｜ HTML5 影音多媒體</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>內建控制列、封面預覽圖與雙軌影音嵌入</h3>
+          <p class="tech-desc">不依賴外部播放器，直接使用 HTML5 <code>&lt;video controls poster="face.jpeg"&gt;</code> 嵌入品牌故事影片並指定待機封面，下方搭配 <code>&lt;audio controls&gt;</code> 提供壁爐白噪音同步聆聽體驗。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>影音與預約區左側 <code>&lt;section id="booking"&gt;</code>（<code>vedio.mp4</code> 品牌影片與 <code>music.mp3</code> 營火白噪音）。
+          </div>
+          <pre>&lt;video controls poster="face.jpeg"&gt;
+  &lt;source src="vedio.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+&lt;audio controls&gt;&lt;source src="music.mp3" type="audio/mpeg"&gt;&lt;/audio&gt;</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 7 影音品牌故事</span>
+          <a href="index.html#booking" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+
+      <!-- 卡片 10 -->
+      <article id="tech-10" class="tech-card">
+        <div>
+          <div class="card-top">
+            <span class="badge">技術 10 ｜ 互動表單與 RWD 斷點</span>
+            <a href="#matrix" style="font-size:11px; color:var(--muted);">↑ 返回總表</a>
+          </div>
+          <h3>HTML5 原生驗證控制項與 850px 響應式斷點</h3>
+          <p class="tech-desc">整合文字、下拉選單、單選（Radio）、複選（Checkbox）、日期選擇器與 <code>required</code> 必填驗證；並透過 <code>@media (max-width: 850px)</code> 在平板與手機螢幕自動將多欄網格轉為單欄直排。</p>
+          <div class="target-box">
+            <strong>目標網頁應用位置：</strong>預約區右側 <code>&lt;section id="booking"&gt;</code>「Private Booking 私人預約單」、底部「訂閱列」與全站手機版自適應排版。
+          </div>
+          <pre>@media (max-width: 850px) {
+  .flex, .grid-2, .grid-4, .trust-strip {
+    flex-direction: column; grid-template-columns: 1fr;
+  }
+}</pre>
+        </div>
+        <div class="card-actions">
+          <span>對應架構：架構 7 表單 &amp; 全站 RWD</span>
+          <a href="index.html#booking" target="_blank" class="jump-link ext">前往主網頁對應處 ↗</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    EMBER &amp; WICK 網站技術架構對照文件 ｜ 可與 index.html 放置於同一資料夾直接跳轉檢視
+  </footer>
+
+</body>
+</html>
